@@ -32,7 +32,7 @@ exports.findById = async (req, res, next) => {
 
 exports.update = async (req, res, next) => {
     try {
-        const client_updated = clientService.update(
+        const client_updated = await clientService.update(
             req.params.id,
             req.body
         );
@@ -45,7 +45,7 @@ exports.update = async (req, res, next) => {
 
 exports.delete = async (req, res, next) => {
     try {
-        clientService.delete(req.params.id);
+        await clientService.delete(req.params.id);
 
         res.status(204).send();
     } catch (error) {
