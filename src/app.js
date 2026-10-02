@@ -8,11 +8,15 @@ sequelize.sync();
 const app = express();
 app.use(express.json());
 
-app.get('/', (req, res) => {
+const clientRoutes = require('./routes/clientRoutes');
+
+app.use('/clients', clientRoutes);
+
+/*app.get('/', (req, res) => {
     res.json({
         status: "App is running"
     });
-});
+});*/
 
 const PORT = process.env.PORT;
 
