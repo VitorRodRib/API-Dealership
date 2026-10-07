@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "start": "node --env-file=.env src/app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest"
   },
   "keywords": [],
   "author": "",
@@ -15,5 +15,8 @@
     "@sequelize/core": "^7.0.0-alpha.48",
     "@sequelize/mysql": "^7.0.0-alpha.48",
     "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2"
   }
 }
