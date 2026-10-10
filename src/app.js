@@ -18,8 +18,4 @@ app.use('/clients', clientRoutes);
     });
 });*/
 
-const PORT = process.env.PORT;
-
-app.listen(PORT, () => {
-    console.log(`App is running on PORT ${PORT}`);
-});
+module.exports = app;
