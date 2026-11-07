@@ -1,6 +1,7 @@
 const express = require('express');
 
 require('./models/Client');
+require('./models/Vehicle');
 
 const app = express();
 app.use(express.json());
