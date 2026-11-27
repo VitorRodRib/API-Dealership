@@ -13,8 +13,11 @@ exports.create = async (data) => {
 exports.findAll = async () => {
     const vehicles = await Vehicle.findAll();
 
-    if(!vehicles)
-        throw new Error('Can not get vehicles');
+    if(!vehicles) {
+        const error = new Error('Can not get vehicles');
+        error.status = 500;
+        throw error;
+    }
 
     return vehicles;
 };
@@ -22,8 +25,11 @@ exports.findAll = async () => {
 exports.findById = async (id) => {
     const vehicle = await Vehicle.findByPk(id);
 
-    if(!vehicle)
-        throw new Error('Vehicle not found');
+    if(!vehicle) {
+        const error = new Error('Vehicle not found');
+        error.status = 404;
+        throw error;
+    }
 
     return vehicle;
 };
