@@ -1,11 +1,9 @@
 const Vehicle = require('../models/Vehicle');
-const Client = require('../models/Client');
+const clientService = require('./clientService');
 
 exports.create = async (data) => {
-    const client = await Client.findByPk(data.clientId);
-
-    if(!client)
-        throw new Error('Client not found');
+    // Check if client exists
+    await clientService.findById(data.clientId);
 
     const vehicle = await Vehicle.create(data);
 
@@ -34,10 +32,8 @@ exports.update = async (id, data) => {
     const vehicle = await this.findById(id);
 
     if(data.clientId !== undefined) {
-        const client = await Client.findByPk(data.clientId);
-
-        if(!client)
-            throw new Error('Client not found');
+        // Check if client exists
+        await clientService.findById(data.clientId);
     }
 
     await vehicle.update(data);
