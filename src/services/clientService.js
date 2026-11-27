@@ -9,8 +9,11 @@ exports.create = async (data) => {
 exports.findAll = async () => {
     const clients = await Client.findAll();
 
-    if(!clients)
-        throw new Error('Can not get clients');
+    if(!clients) {
+        const error = new Error('Can not get clients');
+        error.status = 500;
+        throw error;
+    }
 
     return clients;
 };
@@ -18,8 +21,11 @@ exports.findAll = async () => {
 exports.findById = async (id) => {
     const client = await Client.findByPk(id);
 
-    if(!client)
-        throw new Error('Client not found');
+    if(!client) {
+        const error = new Error('Client not found');
+        error.status = 404;
+        throw error;
+    }
 
     return client;
 };
