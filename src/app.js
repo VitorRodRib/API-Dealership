@@ -2,6 +2,7 @@ const express = require('express');
 
 require('./models/Client');
 require('./models/Vehicle');
+require('./models/AutoPart');
 
 const app = express();
 app.use(express.json());
