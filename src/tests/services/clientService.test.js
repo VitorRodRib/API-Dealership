@@ -166,7 +166,7 @@ describe('Client Service', () => {
             jest.spyOn(clientService, 'findById').mockResolvedValue(client);
 
             await expect(clientService.update(1, { firstName: 'João' })).
-                rejects.toThrow(new Error('Database error'));
+                rejects.toThrow('Database error');
 
             expect(client.update).toHaveBeenCalledWith({
                 firstName: 'João'
@@ -184,7 +184,7 @@ describe('Client Service', () => {
             jest.spyOn(clientService, 'findById').mockResolvedValue(client);
 
             await expect(clientService.update(1, { firstName: 'João' })).
-                rejects.toThrow(new Error('Database error'));
+                rejects.toThrow('Database error');
 
             expect(client.update).toHaveBeenCalledWith({
                 firstName: 'João'
